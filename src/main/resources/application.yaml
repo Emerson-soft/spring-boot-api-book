@@ -1,0 +1,10 @@
+spring:
+  application:
+    name: book-api
+  datasource:
+    url: jdbc:postgresql://localhost:5432/book
+    username: admin
+    password: admin
+  jpa:
+    hibernate:
+      ddl-auto: validate
