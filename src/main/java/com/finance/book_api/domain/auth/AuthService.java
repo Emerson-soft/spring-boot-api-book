@@ -22,8 +22,7 @@ public class AuthService {
     public AuthService(
         UserRepository userRepository,
         SessionService sessionService,
-        PasswordEncoder passwordEncoder
-    ) {
+        PasswordEncoder passwordEncoder) {
         this.userRepository = userRepository;
         this.sessionService = sessionService;
         this.passwordEncoder = passwordEncoder;
@@ -31,9 +30,6 @@ public class AuthService {
 
     @Transactional
     public UserResponse register(RegisterRequest request) {
-        if (request.email() == null || request.email().isBlank() || request.password() == null || request.password().isBlank()) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Email and password are required");
-        }
 
         String email = request.email().trim().toLowerCase();
         if (userRepository.existsByEmail(email)) {
@@ -45,11 +41,10 @@ public class AuthService {
             email,
             passwordEncoder.encode(request.password()),
             request.name(),
-            request.companyName(),
+            request.company_name(),
             false,
             null,
-            "USER"
-        );
+            request.role());
 
         return UserResponse.from(userRepository.save(user));
     }
